@@ -29,6 +29,14 @@ __all__ = [
     "ShapeletClassifierVisualizer",
     # Distance plotting
     "plot_pairwise_distance_matrix",
+    # Hyperparameter tuning plotting
+    "plot_optimization_history",
+    "plot_param_importances",
+    "plot_parallel_coordinate",
+    "plot_param_relationships",
+    "plot_grid_search_heatmap",
+    "plot_cv_results",
+    "plot_param_impact",
 ]
 
 from aeon.visualisation.distances._pairwise_distance_matrix import (
@@ -44,6 +52,15 @@ from aeon.visualisation.estimator._shapelets import (
 )
 from aeon.visualisation.estimator._temporal_importance_curves import (
     plot_temporal_importance_curves,
+)
+from aeon.visualisation.hyperparameter import (
+    plot_cv_results,
+    plot_grid_search_heatmap,
+    plot_optimization_history,
+    plot_parallel_coordinate,
+    plot_param_impact,
+    plot_param_importances,
+    plot_param_relationships,
 )
 from aeon.visualisation.learning_task._forecasting import plot_series_windows
 from aeon.visualisation.learning_task._segmentation import (
