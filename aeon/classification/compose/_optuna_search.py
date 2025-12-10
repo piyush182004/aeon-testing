@@ -74,8 +74,8 @@ class OptunaSearchCV(BaseClassifier):
 
     def __init__(
         self,
-        estimator,
-        param_distributions,
+        estimator=None,
+        param_distributions=None,
         cv=3,
         scoring="accuracy",
         random_state=None,
@@ -93,6 +93,11 @@ class OptunaSearchCV(BaseClassifier):
 
     def _fit(self, X, y):
         """Fit with Bayesian optimization."""
+        if self.estimator is None:
+            raise ValueError("estimator must be provided")
+        if self.param_distributions is None:
+            raise ValueError("param_distributions must be provided")
+
         _check_soft_dependencies("optuna", severity="error")
         import optuna
 
